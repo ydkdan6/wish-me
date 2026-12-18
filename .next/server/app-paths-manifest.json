@@ -1,0 +1,4 @@
+{
+  "/tree/[slug]/page": "app/tree/[slug]/page.js",
+  "/create/page": "app/create/page.js"
+}

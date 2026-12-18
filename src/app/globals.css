@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --emerald-primary: #103B2E;
+  --forest-deep: #09271F;
+  --emerald-secondary: #174B39;
+  --christmas-red: #B52E37;
+  --festive-red-deep: #842B32;
+  --warm-gold: #D9AE59;
+  --light-gold: #F5D99B;
+  --cream: #F7F0DF;
+  --warm-white: #FFFFFF;
+  --dark-text: #18251F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--forest-deep);
+    color: var(--cream);
+  }
+
+  body {
+    font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+    background: radial-gradient(ellipse at top, #134435 0%, #09271F 55%, #061A14 100%);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+}
+
+/* Custom festive scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09271F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #174B39;
+  border-radius: 9999px;
+  border: 1px solid rgba(217, 174, 89, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D9AE59;
+}
+
+/* Festive glow utilities */
+.gold-glow {
+  box-shadow: 0 0 24px rgba(217, 174, 89, 0.25), 0 0 8px rgba(245, 217, 155, 0.15);
+}
+
+.gold-text-glow {
+  text-shadow: 0 0 20px rgba(217, 174, 89, 0.4);
+}
+
+.festive-card {
+  background: linear-gradient(145deg, rgba(23, 75, 57, 0.72), rgba(9, 39, 31, 0.88));
+  border: 1px solid rgba(217, 174, 89, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+.festive-card-cream {
+  background: linear-gradient(160deg, #F7F0DF 0%, #EFE4CA 100%);
+  color: #18251F;
+  border: 1px solid rgba(217, 174, 89, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
