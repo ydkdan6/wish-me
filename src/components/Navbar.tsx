@@ -93,7 +93,7 @@ export function Navbar() {
 
           <Link
             href="/dashboard"
-            className="hidden rounded-full px-3.5 py-2 text-sm font-medium text-[#F7F0DF]/90 transition hover:text-[#F5D99B] sm:inline-block"
+            className="rounded-full px-3 py-1.5 text-xs font-medium text-[#F7F0DF]/90 transition hover:text-[#F5D99B] sm:px-3.5 sm:py-2 sm:text-sm"
           >
             My Tree
           </Link>
