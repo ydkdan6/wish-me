@@ -35,6 +35,11 @@ export const sendGiftSchema = z.object({
     "purple",
     "blue",
     "pink",
+    "bronze",
+    "ice",
+    "champagne",
+    "burgundy",
+    "mint",
   ]),
   boxShape: z
     .enum(["square", "round", "tall", "heart", "flat", "circular"])

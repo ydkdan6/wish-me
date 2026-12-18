@@ -41,6 +41,9 @@ export function TreeExperienceClient({
   const [lockedToast, setLockedToast] = useState(false);
   const [openedIds, setOpenedIds] = useState<Set<string>>(new Set());
   const [activeGift, setActiveGift] = useState<UnlockedGift | null>(null);
+  const [unwrapStage, setUnwrapStage] = useState<"ribbon" | "lid" | "revealed">(
+    "ribbon"
+  );
   const [sendSheetOpen, setSendSheetOpen] = useState(false);
   const [sentModalGift, setSentModalGift] = useState<SafeGiftMetadata | null>(
     null
@@ -107,7 +110,10 @@ export function TreeExperienceClient({
     }
     const unlockedGift = gift as UnlockedGift;
     setOpenedIds((prev) => new Set(prev).add(gift.id));
+    setUnwrapStage("ribbon");
     setActiveGift(unlockedGift);
+    setTimeout(() => setUnwrapStage("lid"), 500);
+    setTimeout(() => setUnwrapStage("revealed"), 1050);
   };
 
   return (
@@ -346,35 +352,57 @@ export function TreeExperienceClient({
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="flex justify-center">
+              <motion.div
+                animate={
+                  unwrapStage === "ribbon"
+                    ? { scale: [1, 1.06, 0.98], rotate: [0, -3, 3, 0] }
+                    : { scale: 1, rotate: 0 }
+                }
+                transition={{ duration: 0.45 }}
+                className="flex justify-center"
+              >
                 <GiftBoxSVG
                   size="medium"
                   color={activeGift.box_color}
-                  isOpened
+                  isOpened={unwrapStage === "lid" || unwrapStage === "revealed"}
                 />
-              </div>
+              </motion.div>
 
-              <p className="mt-4 text-center font-display text-xl font-bold text-[#B52E37]">
-                {activeGift.is_anonymous || !activeGift.sender_name
-                  ? "From Anonymous Santa 🎅"
-                  : `From ${activeGift.sender_name} ❤️`}
-              </p>
-
-              <div className="mt-4 rounded-xl border border-[#D9AE59]/40 bg-white/70 p-5 text-center">
-                <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#18251F] sm:text-base">
-                  {activeGift.message}
+              {unwrapStage !== "revealed" ? (
+                <p className="mt-4 text-center font-display text-lg font-semibold text-[#B52E37]">
+                  {unwrapStage === "ribbon"
+                    ? "Untying the ribbon..."
+                    : "Opening the lid..."}
                 </p>
-              </div>
-
-              <div className="mt-6 text-center">
-                <button
-                  type="button"
-                  onClick={() => setActiveGift(null)}
-                  className="rounded-lg bg-[#103B2E] px-6 py-2.5 text-xs font-semibold text-[#F7F0DF] transition hover:bg-[#174B39]"
+              ) : (
+                <motion.div
+                  initial={{ opacity: 0, y: 14, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.4 }}
                 >
-                  Back to Tree
-                </button>
-              </div>
+                  <p className="mt-4 text-center font-display text-xl font-bold text-[#B52E37]">
+                    {activeGift.is_anonymous || !activeGift.sender_name
+                      ? "From Anonymous Santa 🎅"
+                      : `From ${activeGift.sender_name} ❤️`}
+                  </p>
+
+                  <div className="mt-4 rounded-xl border border-[#D9AE59]/40 bg-white/70 p-5 text-center">
+                    <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#18251F] sm:text-base">
+                      {activeGift.message}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setActiveGift(null)}
+                      className="rounded-lg bg-[#103B2E] px-6 py-2.5 text-xs font-semibold text-[#F7F0DF] transition hover:bg-[#174B39]"
+                    >
+                      Back to Tree
+                    </button>
+                  </div>
+                </motion.div>
+              )}
             </motion.div>
           </motion.div>
         )}

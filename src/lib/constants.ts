@@ -112,6 +112,41 @@ export const GIFT_COLORS: {
     boxSecondary: "#9D3E58",
     ribbon: "#F7F0DF",
   },
+  {
+    value: "bronze",
+    label: "Warm Bronze",
+    boxPrimary: "#A97142",
+    boxSecondary: "#7A4E29",
+    ribbon: "#F5D99B",
+  },
+  {
+    value: "ice",
+    label: "Ice Blue",
+    boxPrimary: "#7CC6D6",
+    boxSecondary: "#4A95A6",
+    ribbon: "#FFFFFF",
+  },
+  {
+    value: "champagne",
+    label: "Champagne",
+    boxPrimary: "#E8D5B7",
+    boxSecondary: "#C5AE8A",
+    ribbon: "#B52E37",
+  },
+  {
+    value: "burgundy",
+    label: "Deep Burgundy",
+    boxPrimary: "#6E1D2A",
+    boxSecondary: "#491019",
+    ribbon: "#D9AE59",
+  },
+  {
+    value: "mint",
+    label: "Frosted Mint",
+    boxPrimary: "#6ABEA3",
+    boxSecondary: "#439178",
+    ribbon: "#FFFFFF",
+  },
 ];
 
 export const GIFT_SHAPES: { value: GiftShape; label: string }[] = [

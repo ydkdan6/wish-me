@@ -22,7 +22,12 @@ export type GiftColor =
   | "silver"
   | "purple"
   | "blue"
-  | "pink";
+  | "pink"
+  | "bronze"
+  | "ice"
+  | "champagne"
+  | "burgundy"
+  | "mint";
 
 export interface TreeRecord {
   id: string;
