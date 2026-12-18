@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -5,6 +6,29 @@ import { isChristmasUnlocked } from "@/lib/constants";
 import { TreeExperienceClient } from "@/components/TreeExperienceClient";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const admin = createAdminClient();
+  const { data: tree } = await admin
+    .from("trees")
+    .select("owner_name")
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (!tree) {
+    return { title: "Christmas Tree Not Found 🎄" };
+  }
+
+  return {
+    title: `${tree.owner_name}'s Christmas Tree 🎄`,
+    description: `Send ${tree.owner_name} a Christmas gift and heartfelt message—unlocked on Christmas Day!`,
+  };
+}
 
 export default async function TreePage({
   params,

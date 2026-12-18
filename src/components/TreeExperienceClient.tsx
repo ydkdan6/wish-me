@@ -123,6 +123,11 @@ export function TreeExperienceClient({
         <h1 className="font-display text-2xl font-bold text-[#F7F0DF] sm:text-4xl">
           {ownerName}&apos;s Christmas Tree 🎄
         </h1>
+        <p className="mt-1 text-xs text-[#F7F0DF]/80 sm:text-sm">
+          {isOwner
+            ? `Your Christmas tree is waiting for a little magic, ${ownerName}.`
+            : `Send ${ownerName} a heartfelt Christmas surprise! 🎁`}
+        </p>
         <div className="mt-2 inline-flex items-center gap-2 rounded-lg border border-[#D9AE59]/40 bg-[#174B39]/80 px-4 py-1.5 text-xs font-semibold text-[#F5D99B] sm:text-sm">
           <Gift className="h-3.5 w-3.5 text-[#D9AE59]" />
           <span>

@@ -1,6 +1,5 @@
 {
-  "/icon.jpg/route": "app/icon.jpg/route.js",
-  "/tree/[slug]/page": "app/tree/[slug]/page.js",
+  "/page": "app/page.js",
   "/create/page": "app/create/page.js",
-  "/page": "app/page.js"
+  "/tree/[slug]/page": "app/tree/[slug]/page.js"
 }

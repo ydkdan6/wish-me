@@ -39,11 +39,18 @@ export async function GET(
       );
     }
 
-    return NextResponse.json({
-      unlocked: false,
-      count: safeGifts?.length ?? 0,
-      gifts: safeGifts ?? [],
-    });
+    return NextResponse.json(
+      {
+        unlocked: false,
+        count: safeGifts?.length ?? 0,
+        gifts: safeGifts ?? [],
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=15, stale-while-revalidate=60",
+        },
+      }
+    );
   }
 
   // Unlocked on or after December 25, 2026 00:00:00 WAT
