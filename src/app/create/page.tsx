@@ -98,11 +98,11 @@ export default function CreateTreePage() {
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#D9AE59]">
             Plant Your Tree
           </p>
-          <h1 className="mt-2 font-display text-3xl font-bold text-[#F7F0DF] sm:text-4xl">
+          {/* <h1 className="mt-2 font-display text-3xl font-bold text-[#F7F0DF] sm:text-4xl">
             Create My Christmas Tree 🎄
-          </h1>
+          </h1> */}
           <p className="mt-2 text-sm text-[#F7F0DF]/75">
-            No account needed—pick a name and claim your link in seconds.
+            No account needed, pick a name and claim your link in seconds.
           </p>
         </div>
 
